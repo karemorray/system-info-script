@@ -1,0 +1,42 @@
+#!/bin/bash
+#System info script.
+
+echo -e "\nDate & Time Info:" >> /home/<xyzuser>/"precheck_$(date+%d-%m-%Y)".txt
+date >> /home/<xyzuser>/"precheck_$(date+%d-%m-%Y)".txt 2>&1
+
+echo -e "\nMounted Filesystems:" >> /home/<xyzuser>/"precheck_$(date+%d-%m-%Y)".txt
+df -hT >> /home/<xyzuser>/"precheck_$(date+%d-%m-%Y)".txt 2>&1
+
+echo -e "\nBlock Ids info:" >> /home/<xyzuser>/"precheck_$(date+%d-%m-%Y)".txt
+blkid >> /home/<xyzuser>/"precheck_$(date+%d-%m-%Y)".txt 2>&1
+
+echo -e "\nDisks info": >> /home/<xyzuser>/"precheck_$(date+%d-%m-%Y)".txt
+fdisk -l >> /home/<xyzuser>/"precheck_$(date+%d-%m-%Y)".txt 2>&1
+
+echo -e "\nBlock Storage info": >> /home/<xyzuser>/"precheck_$(date+%d-%m-%Y)".txt
+lsblk >> >> /home/<xyzuser>/"precheck_$(date+%d-%m-%Y)".txt 2>&1
+
+echo -e "\n Volume group info": >> /home/<xyzuser>/"precheck_$(date+%d-%m-%Y)".txt
+vgdisplay >> /home/<xyzuser>/"precheck_$(date+%d-%m-%Y)".txt 2>&1
+
+echo -e "\n Logical volume info": >> /home/<xyzuser>/"precheck_$(date+%d-%m-%Y)".txt
+lvdisplay >> /home/<xyzuser>/"precheck_$(date+%d-%m-%Y)".txt 2>&1
+
+echo -e "\nMultipath info": >> /home/<xyzuser>/"precheck_$(date+%d-%m-%Y)".txt
+multipath -ll >> /home/<xyzuser>/"precheck_$(date+%d-%m-%Y)".txt 2>&1
+
+echo -e "\nNetworking info": >> /home/<xyzuser>/"precheck_$(date+%d-%m-%Y)".txt
+ip a >> /home/<xyzuser>/"precheck_$(date+%d-%m-%Y)".txt 2>&1
+ifconfig -a >> /home/<xyzuser>/"precheck_$(date+%d-%m-%Y)".txt 2>&1
+
+echo -e "\nSystem Memory": >> /home/<xyzuser>/"precheck_$(date+%d-%m-%Y)".txt
+free -m >> /home/<xyzuser>/"precheck_$(date+%d-%m-%Y)".txt 2>&1
+
+echo -e "\nUptime" >> /home/<xyzuser>/"precheck_$(date+%d-%m-%Y)".txt
+uptime >> /home/<xyzuser>/"precheck_$(date+%d-%m-%Y)".txt 2>&1
+
+echo -e "\nGrub info": >> /home/<xyzuser>/"precheck_$(date+%d-%m-%Y)".txt
+cat /etc/grub2.cfg  >> /home/<xyzuser>/"precheck_$(date+%d-%m-%Y)".txt 2>&1
+
+echo -e "\nRouting table": >> /home/<xyzuser>/"precheck_$(date+%d-%m-%Y)".txt
+route -n >> /home/<xyzuser>/"precheck_$(date+%d-%m-%Y)".txt 2>&1
