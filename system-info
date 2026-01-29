@@ -1,6 +1,7 @@
 #!/bin/bash
-#System info script.
-
+########################
+#  System info script. #
+########################
 echo -e "\nDate & Time Info:" >> /home/<xyzuser>/"precheck_$(date+%d-%m-%Y)".txt
 date >> /home/<xyzuser>/"precheck_$(date+%d-%m-%Y)".txt 2>&1
 
